@@ -1,9 +1,9 @@
-# phant0um.github.io
+# mchlcsAI.github.io
 
 Blog técnico. Artigos longos sobre verificação, agentes e engenharia de
 contexto — o que não cabe numa thread.
 
-**No ar:** https://phant0um.github.io/
+**No ar:** https://mchlcsai.github.io/
 
 ## Este repo não é a fonte do texto
 
@@ -25,7 +25,7 @@ justamente para não existir uma lista paralela que diverge em silêncio.
 
 ## Boletins
 
-Site: https://phant0um.github.io/boletins/ — edições automáticas de boletins temáticos (IA, três poderes, finanças BR–EUA, licitações e outros).
+Site: https://mchlcsai.github.io/boletins/ — edições automáticas de boletins temáticos (IA, três poderes, finanças BR–EUA, licitações e outros).
 
 Também gerados: `content/boletins/<slug>/<AAAA-MM-DD>.md` vêm do vault e são sobrescritos no próximo sync; não edite aqui.
 
@@ -89,8 +89,8 @@ posts a segundos de distância e a ordem da listagem à mercê da ordem do loop.
 ## Rodar local
 
 ```bash
-git clone --recurse-submodules git@github.com:phant0um/phant0um.github.io.git
-cd phant0um.github.io
+git clone --recurse-submodules git@github.com:mchlcsAI/mchlcsAI.github.io.git
+cd mchlcsAI.github.io
 hugo server -D
 ```
 

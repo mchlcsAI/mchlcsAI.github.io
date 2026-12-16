@@ -16,4 +16,4 @@ Os boletins em [/boletins/](/boletins/) são outra coisa: edições automáticas
 
 Os artigos ficam em [Artigos](/posts/).
 
-- GitHub: [phant0um](https://github.com/phant0um)
+- GitHub: [mchlcsAI](https://github.com/mchlcsAI)

@@ -8,7 +8,7 @@ ShowToc: false
 
 Se uma edição tem erro (fato trocado, número errado, fonte que não diz o que o texto diz), abra uma issue no GitHub:
 
-[github.com/phant0um/phant0um.github.io/issues](https://github.com/phant0um/phant0um.github.io/issues)
+[github.com/mchlcsAI/mchlcsAI.github.io/issues](https://github.com/mchlcsAI/mchlcsAI.github.io/issues)
 
 Na issue, informe:
 

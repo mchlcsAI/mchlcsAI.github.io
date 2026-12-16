@@ -1,5 +1,5 @@
-baseURL: "https://phant0um.github.io/"
-title: "phant0um"
+baseURL: "https://mchlcsai.github.io/"
+title: "mchlcsAI"
 locale: "pt-br"
 theme: "PaperMod"
 
@@ -62,14 +62,14 @@ params:
   # A lista abaixo existe porque a home ordena do mais novo para o mais antigo,
   # e a série se lê no sentido contrário. Sem isto o leitor entra pelo fim.
   homeInfoParams:
-    Title: "phant0um"
+    Title: "mchlcsAI"
     Content: |
       Artigos técnicos longos — o que não cabe numa thread.
       Agentes, LLMs, engenharia de sistemas e as decisões por trás deles.
 
   socialIcons:
     - name: github
-      url: "https://github.com/phant0um"
+      url: "https://github.com/mchlcsAI"
     - name: rss
       url: "index.xml"
 
