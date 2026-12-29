@@ -17,16 +17,19 @@ TocOpen: false
 ---
 # Dez sessões, 41% do custo
 
-> **Errata, 29 de dezembro de 2026.** Os totais de custo deste texto estão cerca de duas vezes acima do real. O meu hook de telemetria somava o uso uma vez por linha do log, não por requisição, e contava de novo o que um fork herda da sessão de origem.
+> **Errata, 29 de dezembro de 2026.** Os totais de custo deste texto são cerca do dobro do que a recontagem por requisição encontra, sem contar subagentes. O meu hook de telemetria somava o uso uma vez por linha do log, não por requisição. Também contava de novo o que um fork, uma sessão copiada de outra, herda da origem.
 >
-> Publiquei US$ 5.022,90 em 1.404 sessões. Só 1.154 delas ainda têm transcript e puderam ser recontadas: nessa base, US$ 4.978,06 viram US$ 2.374,19. Também nela:
+> Publiquei US$ 5.022,90 em 1.404 sessões. Só 1.154 delas ainda têm transcript e puderam ser recontadas. Nessa base, US$ 4.978,06 viram US$ 2.374,19. Também nela:
 >
 > - As dez sessões mais caras somam 38,2% do custo, e as cem mais caras, 84,3%. Na mesma base, a conta antiga dava 41,7% e 86,0%.
-> - Os valores de US$ 343 e US$ 327 não se sustentam. As duas sessões têm 2.199 e 2.074 requisições, não cerca de 4.000 mensagens, e a segunda é um fork da primeira que acrescenta US$ 2,77.
+> - Os valores de US$ 343 e US$ 327 não se sustentam. As duas sessões têm 2.199 e 2.074 requisições, não cerca de 4.000 mensagens. A segunda é um fork da primeira e acrescenta US$ 2,77.
 > - Leitura de cache é 44,1% do custo, escrita é 38,4% (3,05% dos tokens) e saída é 17,5%.
-> - Os subagentes não entravam no registro. São mais US$ 536,49, em 28.754 requisições, fora dos US$ 2.374,19.
 >
-> Onde o texto diz "mensagens", leia linhas de log. Não recalculei os custos por mensagem nem as fatias por modelo. A concentração do custo em poucas sessões continua, e o modelo continua pesando mais que o comprimento.
+> Os subagentes não entravam no registro. São mais US$ 536,49, em 28.754 requisições, fora dos US$ 2.374,19. Desses, US$ 63,80 são de Haiku 5.5, então a fatia de 0,6% que publiquei para ele está subestimada.
+>
+> Onde o texto diz "mensagens", leia linhas de log. Não recalculei os custos por mensagem, as demais fatias por modelo nem o perfil das dez sessões mais caras.
+>
+> A concentração do custo em poucas sessões continua, e o modelo continua pesando mais que o comprimento. Na regressão refeita com 1.092 sessões, o modelo sozinho explica 75% da variância do log do custo, e o comprimento, 56% (publiquei 71% e 47%). Os dois se sobrepõem. Dentro do Opus, o comprimento explica 91%, não 92% (N=221).
 
 Dentro da mesma família de modelo, o comprimento da conversa explica a maior parte da diferença entre uma sessão barata e uma cara. Entre famílias diferentes, o modelo pesa mais que o comprimento. Somei 1.404 sessões de Claude Code registradas no meu vault desde agosto: dez delas respondem por 41% do custo total, calculado a preço de tabela da API.
 
