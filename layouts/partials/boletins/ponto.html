@@ -1,0 +1,12 @@
+{{- /*
+Pontuação final das frases de capa e lista.
+WHY: quando o gerador não consegue o resumo do modelo, o "Em resumo" vira a
+manchete crua da fonte, com "!" ou sem ponto. O conteúdo é sobrescrito no
+próximo sync, então o acerto é feito aqui.
+*/ -}}
+{{- $t := trim . " " -}}
+{{- $t = replaceRE `!+$` "." $t -}}
+{{- if not (findRE `[.?…]["”')]*$` $t) -}}
+  {{- $t = printf "%s." $t -}}
+{{- end -}}
+{{- return $t -}}

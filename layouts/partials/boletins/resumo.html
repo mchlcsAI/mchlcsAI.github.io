@@ -21,7 +21,7 @@ Se a edição não tem o bloco, devolve slice vazia e o template esconde a parte
     {{- /* As frases saem como texto puro (sem markdownify): tira o negrito para
     "**Título**" não aparecer com asteriscos na capa, nas listas e na description. */ -}}
     {{- $linha = replaceRE `\*\*(.+?)\*\*` "$1" $linha -}}
-    {{- $out = $out | append (trim $linha " ") -}}
+    {{- $out = $out | append (partial "boletins/ponto.html" $linha) -}}
   {{- end -}}
 {{- end -}}
 {{- return $out -}}

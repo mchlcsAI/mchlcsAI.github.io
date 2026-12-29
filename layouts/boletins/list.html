@@ -46,19 +46,37 @@ horas") é pulada: numa página estática ela já pode ter vencido. */}}
 {{- /* 2) Um módulo por boletim: edição mais nova em destaque + três anteriores.
 WHY: "anteriores" fica pequeno para não competir com a edição do dia.
 replaceRE tira o "Boletim " só da exibição; o título da página fica como está. */}}
+{{- /* Ordem dos módulos: edição mais nova primeiro (empate segue o título), para
+boletim parado não abrir a capa. O menu e o topo continuam em ordem de título. */}}
+{{- $porData := slice }}
 {{- range $bulletins }}{{ $b := . }}
+  {{- range first 1 $b.RegularPages.ByDate.Reverse }}
+    {{- $porData = $porData | append (dict "s" $b "d" (.Date.Format "2006-01-02")) }}
+  {{- end }}
+{{- end }}
+{{- range sort $porData "d" "desc" }}{{ $b := .s }}
   {{- range first 1 $b.RegularPages.ByDate.Reverse }}{{ $ed := . }}
   <article class="bol-module">
     <div class="bol-eyebrow">{{ replaceRE "^Boletim " "" $b.Title }} · {{ partial "boletins/date-pt.html" (dict "d" $ed.Date "weekday" false) }}</div>
     <h2 class="bol-title"><a href="{{ $ed.RelPermalink }}">{{ replaceRE "^Boletim (de )?" "" $ed.Title }} →</a></h2>
     {{- /* Destaque: mesma regra de prazo do "Hoje em 5 minutos". Se a edição está no topo,
     a primeira frase dela já aparece lá, então o módulo mostra a seguinte.
-    Sem frase que sirva, o módulo fica só com o título. */}}
+    Sem frase que sirva, entra a primeira manchete sem prazo (abaixo). */}}
     {{- $noTopo := $ed.Date.After $corte }}
     {{- $deck := "" }}
     {{- range partial "boletins/resumo.html" $ed }}
       {{- if and (not $deck) (not (findRE $prazo .)) }}
         {{- if $noTopo }}{{ $noTopo = false }}{{ else }}{{ $deck = . }}{{ end }}
+      {{- end }}
+    {{- end }}
+    {{- /* Edição sem frase que sirva (todas com prazo relativo): usa a primeira manchete
+    do corpo sem prazo, para o card não ficar vazio. */}}
+    {{- if not $deck }}
+      {{- range findRE `(?m)^\*\*\[.+\]\(https?://[^)\s]+\)\*\*` $ed.RawContent }}
+        {{- if not $deck }}
+          {{- $t := replaceRE `^\*\*\[(.+)\]\(https?://[^)\s]+\)\*\*$` "$1" . }}
+          {{- if not (findRE $prazo $t) }}{{ $deck = partial "boletins/ponto.html" $t }}{{ end }}
+        {{- end }}
       {{- end }}
     {{- end }}
     {{- with $deck }}
