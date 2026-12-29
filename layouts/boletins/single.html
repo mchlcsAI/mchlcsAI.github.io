@@ -24,8 +24,11 @@ só estiliza; a marcação continua sendo a lista do markdown. */ -}}
 <div class="bol-root bol-edition">
 {{- partial "boletins/masthead.html" . }}
 <article class="bol-article">
-  <div class="bol-eyebrow"><a href="{{ $bulletin.RelPermalink }}">{{ replaceRE "^Boletim " "" $bulletin.Title }}</a> · {{ partial "boletins/date-pt.html" (dict "d" .Date "weekday" true) }}</div>
-  <h1 class="bol-headline">{{ .Title }}</h1>
+  {{- /* Manchete com o nome do boletim e a data por extenso, no lugar da data ISO do
+  título; o .Title (aba do navegador, busca, RSS) não muda. A linha de cima leva à
+  lista do boletim e informa o tempo de leitura. */}}
+  <div class="bol-eyebrow"><a href="{{ $bulletin.RelPermalink }}">Todas as edições</a> · {{ .ReadingTime }} min de leitura</div>
+  <h1 class="bol-headline">{{ replaceRE "^Boletim " "" $bulletin.Title }}, {{ partial "boletins/date-pt.html" (dict "d" .Date "weekday" false) }}</h1>
 
   {{- with partial "boletins/resumo.html" . }}
   <aside class="bol-resumo" aria-labelledby="bol-resumo-titulo">

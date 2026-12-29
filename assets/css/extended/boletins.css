@@ -181,14 +181,15 @@ continua navegável por teclado (o separador não é foco). */
 }
 
 /* ---- Edição ---- */
-/* Coluna de leitura ~740px: ~75 caracteres por linha em serif 17px. */
+/* Coluna de leitura 36rem: cerca de 70 a 75 caracteres por linha no corpo. */
 .bol-root .bol-article {
-  max-width: 740px;
+  max-width: 36rem;
   margin: 0 auto;
 }
 .bol-root .bol-body {
   font-family: var(--bol-sans);
-  font-size: 16px;
+  font-size: 17px;
+  line-height: 1.65;
 }
 .bol-root .bol-body h2 {
   font-family: var(--bol-serif);
@@ -206,7 +207,9 @@ continua navegável por teclado (o separador não é foco). */
   width: 100%;
 }
 
-/* "Em resumo" em caixa: a moldura marca o que é síntese, separado do corpo. */
+/* "Em resumo" em caixa: a moldura marca o que é síntese, separado do corpo.
+Fonte sem serifa em peso normal: a serifada carregada é só a de peso 700, e três
+bullets longas em negrito cansavam a leitura. */
 .bol-root .bol-resumo {
   border: 1px solid var(--bol-ink);
   background: var(--bol-wash);
@@ -221,22 +224,19 @@ continua navegável por teclado (o separador não é foco). */
 .bol-root .bol-resumo ul {
   margin: 0;
   padding-left: 20px;
-  font-family: var(--bol-serif);
+  font-family: var(--bol-sans);
+  font-weight: 400;
   font-size: 17px;
+  line-height: 1.6;
 }
 .bol-root .bol-resumo li {
   margin-bottom: 8px;
 }
 
-/* "Por que importa:" como callout: fundo wash e barra à esquerda. O rótulo em
-caixa-alta é o que o olho procura ao varrer a página. */
+/* "Por que importa:" é parágrafo comum, sem caixa: com caixa em todo item nada se
+destacava. O rótulo em caixa-alta continua sendo o que o olho procura. */
 .bol-root .bol-why {
-  background: var(--bol-wash);
-  border-left: 3px solid var(--bol-ink);
-  padding: 8px 12px;
-  margin: 4px 0 16px;
-  font-size: 15px;
-  color: var(--bol-ink);
+  margin: 0 0 20px;
 }
 .bol-root .bol-label {
   font-size: 12px;
@@ -287,6 +287,15 @@ caixa-alta é o que o olho procura ao varrer a página. */
   .bol-root .bol-wordmark { font-size: 32px; }
   .bol-root .bol-headline { font-size: 26px; }
   .bol-root .bol-dateline { flex-direction: column; align-items: center; }
+  /* Menu dos boletins em uma linha que rola para o lado, para não ocupar a
+  primeira tela. */
+  .bol-root .bol-nav {
+    flex-wrap: nowrap;
+    justify-content: flex-start;
+    overflow-x: auto;
+    white-space: nowrap;
+  }
+  .bol-root .bol-nav a { flex: 0 0 auto; }
 }
 
 /* ---- Cotações em grade: auto-fill com mínimo de 200px dá 3 colunas numa coluna
