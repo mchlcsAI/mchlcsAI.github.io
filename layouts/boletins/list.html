@@ -46,7 +46,15 @@ horas") é pulada: numa página estática ela já pode ter vencido. */}}
 {{- /* 2) Um módulo por boletim: edição mais nova em destaque + três anteriores.
 WHY: "anteriores" fica pequeno para não competir com a edição do dia.
 replaceRE tira o "Boletim " só da exibição; o título da página fica como está. */}}
+{{- /* Ordem dos módulos: edição mais nova primeiro (empate segue o título), para
+boletim parado não abrir a capa. O menu e o topo continuam em ordem de título. */}}
+{{- $porData := slice }}
 {{- range $bulletins }}{{ $b := . }}
+  {{- range first 1 $b.RegularPages.ByDate.Reverse }}
+    {{- $porData = $porData | append (dict "s" $b "d" (.Date.Format "2006-01-02")) }}
+  {{- end }}
+{{- end }}
+{{- range sort $porData "d" "desc" }}{{ $b := .s }}
   {{- range first 1 $b.RegularPages.ByDate.Reverse }}{{ $ed := . }}
   <article class="bol-module">
     <div class="bol-eyebrow">{{ replaceRE "^Boletim " "" $b.Title }} · {{ partial "boletins/date-pt.html" (dict "d" $ed.Date "weekday" false) }}</div>
