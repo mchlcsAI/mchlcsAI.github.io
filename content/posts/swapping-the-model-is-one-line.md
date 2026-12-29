@@ -1,7 +1,7 @@
 ---
 date: "2026-09-23T09:20:00-04:00"
 description: "I migrated my agent harness from Opus 5 to Opus 5.5 in 49 commits. The model name lived in one line. The assumptions lived in an effort sweep, a threat model, and gates calibrated for a model that was no longer there."
-tags: ["ai-agents", "harness", "model-routing", "evals", "prompt-injection", "claude"]
+tags: ["harness", "roteamento", "evals", "seguranca", "agentes"]
 slug: "swapping-the-model-is-one-line"
 title: "Swapping the model is one line. The migration is the rest."
 draft: false

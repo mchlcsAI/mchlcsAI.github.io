@@ -1,7 +1,7 @@
 ---
 date: "2026-12-03"
 description: "LLM-as-a-judge falha na avaliação de agentes quando lê o relatório do agente em vez dos resultados das ferramentas. O conserto não é um juiz melhor, é uma pergunta que só a evidência responde."
-tags: ["ai-agents", "avaliacao", "llm-as-a-judge", "harness", "verificacao"]
+tags: ["evals", "harness", "verificacao", "agentes"]
 slug: "o-juiz-leu-a-historia"
 title: "O juiz leu a história, não os recibos"
 draft: false

@@ -1,7 +1,7 @@
 ---
 date: "2026-11-23"
 description: "Meu agente rodou código de terceiro dentro da minha sessão, porque o alcance de um agente é o ambiente que ele herda, não o que está declarado para ele."
-tags: ["ai-agents", "agent-security", "credentials", "sandboxing", "supply-chain"]
+tags: ["seguranca", "agentes"]
 slug: "o-alcance-que-ninguem-declarou"
 title: "O alcance que ninguém declarou"
 draft: false

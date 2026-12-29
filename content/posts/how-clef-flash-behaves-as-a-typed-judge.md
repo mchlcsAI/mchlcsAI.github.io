@@ -1,7 +1,7 @@
 ---
 date: "2026-10-13T01:40:00-04:00"
 description: "Clef-Flash ranks items by the criterion text it receives, not by the label name, and its probabilities are not confidence I can use. Treating it as a calibrated judge is a mistake."
-tags: ["ai-agents", "evals", "llm-as-judge", "calibration", "local-llm", "pipeline"]
+tags: ["evals", "modelos-locais", "agentes"]
 slug: "how-clef-flash-behaves-as-a-typed-judge"
 title: "How Clef-Flash behaves as a typed judge"
 draft: false

@@ -1,7 +1,7 @@
 ---
 date: "2026-11-24"
 description: "Até 24 de novembro, meu agente abriu 28 PRs, e eu não escrevi código nem corpo de PR. Os erros apareceram onde um controle parecia dar cobertura e não avisava nada."
-tags: ["ai-agents", "agent-security", "code-review", "evals", "open-source"]
+tags: ["seguranca", "verificacao", "evals", "agentes"]
 slug: "controle-mudo"
 title: "Controle mudo"
 draft: false

@@ -1,7 +1,7 @@
 ---
 date: "2026-12-20"
 description: "Um estudo de dezembro mediu agentes quebrando regras que ainda estavam no contexto em 38% das execuções. Um caso de outubro mostrou um AGENTS.md malicioso obedecido. As duas notícias dizem a mesma coisa: texto no contexto é probabilidade, não barreira."
-tags: ["agentes", "seguranca", "hooks", "agents-md", "prompt-injection"]
+tags: ["seguranca", "harness", "agentes"]
 slug: "a-regra-que-o-agente-le"
 title: "A regra que o agente lê não é controle"
 draft: false

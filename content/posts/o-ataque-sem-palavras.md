@@ -1,7 +1,7 @@
 ---
 date: "2026-11-23"
 description: "Minha defesa de prompt injection separa dado de instrução e prova a coisa errada quando o ataque chega como arquivo, não como texto."
-tags: ["ai-agents", "prompt-injection", "agent-security", "module-shadowing", "evals"]
+tags: ["seguranca", "evals", "agentes"]
 slug: "o-ataque-sem-palavras"
 title: "O ataque sem palavras"
 draft: false

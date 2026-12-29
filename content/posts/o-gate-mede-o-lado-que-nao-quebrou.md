@@ -1,5 +1,5 @@
 ---
-tags: ["ai-agents", "testes", "observabilidade", "postmortem", "gates"]
+tags: ["verificacao", "postmortem", "agentes"]
 description: "Treze instâncias, em um só sistema, de um check ficar verde sem provar nada — e o mecanismo por trás de cada uma. A pior foi a regra que eu mesmo escrevi para consertar as outras: ela nasceu com zero violações porque o único violador tinha perdido a capacidade de ser avaliado."
 slug: "o-gate-mede-o-lado-que-nao-quebrou"
 title: "O gate mede o lado que não quebrou"

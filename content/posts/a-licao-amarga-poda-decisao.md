@@ -1,7 +1,7 @@
 ---
 date: "2026-12-20"
 description: "Os harnesses mínimos de dezembro mostram que dá para apagar quase tudo que decide pelo modelo. Eles não mostram que dá para apagar o que confere o modelo, e a cobertura que li não separa as duas coisas."
-tags: ["agentes", "harness", "verificacao", "custo", "hooks"]
+tags: ["harness", "verificacao", "custo", "agentes"]
 slug: "a-licao-amarga-poda-decisao"
 title: "A lição amarga poda decisão, não verificação"
 draft: false

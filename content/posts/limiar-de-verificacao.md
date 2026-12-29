@@ -1,6 +1,6 @@
 ---
 title: "Quando seis canários, quando um hook, quando nada"
-tags: ["verification", "testing", "ai-agents", "engineering-practice"]
+tags: ["verificacao", "agentes"]
 slug: "limiar-de-verificacao"
 date: "2026-08-17T09:00:00-04:00"
 description: "Cinco artigos e nenhum critério: eu decidia por instinto quanta verificação cada mudança merecia. A régua que montei descreve três dos cinco casos e me condena em dois."

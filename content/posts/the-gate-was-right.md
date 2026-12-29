@@ -1,7 +1,7 @@
 ---
 date: "2026-10-13T01:20:00-04:00"
 description: "A local model agreed with my triage labels on 62.9% of a stratified sample, a number that said almost nothing. The rare-class recall and the majority baseline are what failed it, and the gate was right to fail it."
-tags: ["ai-agents", "triage", "evals", "classification", "local-models"]
+tags: ["evals", "modelos-locais", "agentes"]
 slug: "the-gate-was-right"
 title: "The gate was right: round one of a local triage model"
 draft: false

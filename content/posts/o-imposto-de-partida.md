@@ -2,7 +2,7 @@
 date: "2026-08-29T09:00:00-04:00"
 slug: "o-imposto-de-partida"
 description: "Doze harnesses rodaram o mesmo modelo nas mesmas tarefas. O consumo de tokens variou 70 vezes. A causa não é o modelo nem o crescimento de contexto — é o piso que cada harness carrega antes de começar."
-tags: ["ai-agents", "harness", "custo", "benchmarks"]
+tags: ["harness", "custo", "evals", "agentes"]
 title: "O imposto de partida: quando o harness domina a fatura"
 draft: false
 summary: "Doze harnesses rodaram o mesmo modelo nas mesmas tarefas. O consumo de tokens variou 70 vezes. A causa não é o modelo nem o crescimento de contexto — é o piso que cada harness carrega antes de começar."

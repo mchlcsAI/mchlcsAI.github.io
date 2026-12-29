@@ -1,7 +1,7 @@
 ---
 date: "2026-11-23"
 description: "Antes de contar um controle como cobertura, quero vê-lo barrar a falha que ele promete barrar, pelo mesmo caminho que o sistema usa de verdade."
-tags: ["ai-agents", "agent-security", "supply-chain", "evals", "false-green"]
+tags: ["seguranca", "evals", "verificacao", "agentes"]
 slug: "a-prova-vizinha"
 title: "A prova vizinha"
 draft: false

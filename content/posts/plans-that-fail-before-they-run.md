@@ -1,7 +1,7 @@
 ---
 date: "2026-10-13T01:10:00-04:00"
 description: "A plan for a smaller model is checkable only if every done_when fails before execution and every test has been seen failing on a planted defect. A green test that was never red proves nothing."
-tags: ["ai-agents", "testing", "delegation", "local-models", "plan-handoff", "python"]
+tags: ["verificacao", "roteamento", "modelos-locais", "agentes"]
 slug: "plans-that-fail-before-they-run"
 title: "Plans that fail before they run"
 draft: false

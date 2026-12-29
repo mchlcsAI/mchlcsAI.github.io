@@ -1,7 +1,7 @@
 ---
 date: "2026-10-13T02:00:00-04:00"
 description: "In this vault a local decision model orders work but does not decide it. The expensive model's value moved from doing the work to teaching the local model and reviewing the plan, and the reviews caught errors the tests did not."
-tags: ["ai-agents", "model-routing", "evals", "local-models", "claude", "review"]
+tags: ["roteamento", "evals", "modelos-locais", "agentes"]
 slug: "claude-as-teacher"
 title: "Claude as teacher, a 9.5B model as student"
 draft: false

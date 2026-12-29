@@ -1,6 +1,6 @@
 ---
 description: "I surveyed seven decision models on Ollama and ran four of them on my own triage data. None beats the lazy baseline on accuracy at the default rule. What separates d3 and kev from d1 is ranking and order stability, laya ranks at chance in this Portuguese-prompt setup, and the vendor pages report neither. One role showed signal in an exploratory, unregistered check: approving locally the clippings a model finds least suspicious."
-tags: ["local-llm", "ollama", "decision-models", "evals", "benchmarks", "model-routing"]
+tags: ["modelos-locais", "evals", "roteamento"]
 slug: "local-decision-models-on-ollama"
 title: "Seven local decision models surveyed, four tested: none beats answering approved at the default rule"
 date: "2026-10-24T13:12:13-04:00"

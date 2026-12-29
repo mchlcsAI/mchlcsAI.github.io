@@ -1,5 +1,5 @@
 ---
-tags: ["testing", "verification", "mutation-testing", "ai-agents"]
+tags: ["verificacao", "agentes"]
 description: "Um campo do relatório de auditoria errou de quatro formas diferentes, e a quarta apareceu enquanto eu escrevia o artigo. Todas produziam verde."
 slug: "false-green-cobertura"
 title: "Minha suíte de testes provou a si mesma, e a prova era falsa"
