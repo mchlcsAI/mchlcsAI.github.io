@@ -1,29 +1,76 @@
 {{- define "main" }}
 {{- /*
 ARTIGOS: override da lista de /posts/ (URL mantida, rótulo do menu "Artigos").
-HOW: lista todos os posts, mais novos primeiro, em story rows. A linha de
-eyebrow usa a primeira tag (ou a seção) e a data; a bajada é .Description ou o
-resumo truncado.
-WHY: override na lista, e não página nova em /materias/, para não trocar o
-endereço que já está indexado e para não mexer nas páginas de artigo, que
-continuam PaperMod.
+HOW: "Comece por aqui", depois cada série na ordem de leitura, depois o que ainda
+não tem série (mais novo primeiro). Tudo sai de data/series.yaml.
+WHY: a lista por data punha o fim de cada experimento no topo e não dava porta de
+entrada. A ordem por data continua no RSS e na home.
 Classes .bol-* reaproveitadas: o wrapper .bol-root traz os tokens de papel e tinta
 e o CSS segue escopado por ele.
 */ -}}
+{{- $s := site.Data.series }}
 <div class="bol-root mat-root">
 <header class="bol-section-head">
   <div class="bol-eyebrow">mchlcsAI</div>
   <h1 class="bol-headline">Artigos</h1>
   <p class="bol-deck">Artigos técnicos longos sobre agentes, LLMs e engenharia de sistemas, escritos a partir de trabalho real.</p>
+  <nav class="art-indice" aria-label="Séries">
+    {{- range $s.series }}
+    <a href="#{{ .id }}">{{ .nome }}</a>
+    {{- end }}
+  </nav>
 </header>
+
+<section class="art-bloco" id="comece-por-aqui">
+  <h2 class="bol-kicker">Comece por aqui</h2>
+  {{- range $s.comece_por_aqui }}
+    {{- $item := . }}
+    {{- with site.GetPage (printf "/posts/%s" $item.post) }}
+      {{- partial "posts/row.html" (dict "p" . "rotulo" $item.pilar) }}
+    {{- else }}
+      {{- warnf "data/series.yaml: artigo %q não existe" $item.post }}
+    {{- end }}
+  {{- end }}
+  {{- with site.GetPage "/posts/hello" }}
+  <p class="art-nota"><a href="{{ .RelPermalink }}">{{ .Title }}</a></p>
+  {{- end }}
+</section>
+
+{{- $listados := $s.fora_de_serie }}
+{{- range $s.series }}
+{{- range .posts }}{{ $listados = $listados | append . }}{{ end }}
+<section class="art-bloco" id="{{ .id }}">
+  <h2 class="bol-kicker">{{ .nome }}</h2>
+  <p class="art-nota">{{ .resumo }} Em ordem de leitura.</p>
+  {{- $total := len .posts }}
+  {{- range $i, $slug := .posts }}
+    {{- with site.GetPage (printf "/posts/%s" $slug) }}
+      {{- partial "posts/row.html" (dict "p" . "rotulo" (printf "%d de %d" (add $i 1) $total)) }}
+    {{- else }}
+      {{- warnf "data/series.yaml: artigo %q não existe" $slug }}
+    {{- end }}
+  {{- end }}
+</section>
+{{- end }}
+
+{{- $soltos := slice }}
 {{- range .Pages.ByDate.Reverse }}
-{{- $rotulo := .Section }}
-{{- with .Params.tags }}{{ $rotulo = index . 0 }}{{ end }}
-<article class="bol-row">
-  <div class="bol-eyebrow">Artigo · {{ $rotulo }} · {{ partial "boletins/date-pt.html" (dict "d" .Date "weekday" false) }}</div>
-  <h2 class="bol-title"><a href="{{ .RelPermalink }}">{{ .Title }} <svg class="bol-arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2"/></svg></a></h2>
-  <p class="bol-deck">{{ with .Description }}{{ . }}{{ else }}{{ .Summary | plainify | truncate 160 }}{{ end }}</p>
-</article>
+  {{- if not (in $listados .File.ContentBaseName) }}
+    {{- $soltos = $soltos | append . }}
+    {{- warnf "artigo %q sem série em data/series.yaml" .File.ContentBaseName }}
+  {{- end }}
+  {{- $nome := .File.ContentBaseName }}
+  {{- range .Params.tags }}
+    {{- if not (in $s.tags .) }}{{ warnf "artigo %q usa a tag %q, fora da lista de data/series.yaml" $nome . }}{{ end }}
+  {{- end }}
+{{- end }}
+{{- with $soltos }}
+<section class="art-bloco" id="sem-serie">
+  <h2 class="bol-kicker">Ainda sem série</h2>
+  {{- range . }}
+    {{- partial "posts/row.html" (dict "p" .) }}
+  {{- end }}
+</section>
 {{- end }}
 </div>
 {{- end }}

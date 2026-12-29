@@ -1,0 +1,89 @@
+# Séries, ordem de leitura, porta de entrada e idioma dos artigos.
+#
+# Por que aqui e não no frontmatter: o blog-publish.py do vault só copia date,
+# description, tags, categories, slug e title; "series" e "lang" seriam apagados
+# na próxima republicação. Este arquivo o publicador não toca.
+#
+# Valores: nome do arquivo em content/posts/, sem ".md".
+# Artigo novo sem entrada aparece em "Ainda sem série" e o build avisa.
+
+comece_por_aqui:
+  - { post: taxonomia-do-falso-verde, pilar: "Verificação" }
+  - { post: a-regra-que-o-agente-le, pilar: "Controle e segurança" }
+  - { post: dez-sessoes-41-por-cento-da-conta, pilar: "Harness e custo" }
+  - { post: thinking-mode-local-models-adr, pilar: "Modelos locais" }
+
+series:
+  - id: falsos-verdes
+    nome: "Falsos verdes: verificação, testes e avaliação"
+    resumo: "Sistemas, hooks, testes e juízes que dizem que passou sem ter conferido o que importa."
+    posts:
+      - false-green-cobertura
+      - relogio-de-revisao
+      - auditoria-descartada
+      - limiar-de-verificacao
+      - o-arquivo-nunca-mudou
+      - 2026-08-22-o-pipeline-que-materializou-sem-pensar
+      - taxonomia-do-falso-verde
+      - o-gate-mede-o-lado-que-nao-quebrou
+      - o-gate-que-checava-o-titulo
+      - o-denominador-mente
+      - verde-que-significa-nao-olhei
+      - the-mark-lives-in-the-file
+      - seventeen-upstream-prs
+      - o-juiz-leu-a-historia
+
+  - id: controle-e-seguranca
+    nome: "Controle, limites e segurança de agentes"
+    resumo: "Onde a defesa declarada falha na prática: vazamento, ambiente herdado e ataque fora do texto."
+    posts:
+      - gate-de-privacidade-wikilink
+      - a-prova-vizinha
+      - o-alcance-que-ninguem-declarou
+      - o-ataque-sem-palavras
+      - controle-mudo
+      - a-regra-que-o-agente-le
+
+  - id: harness-e-custo
+    nome: "Harness, contexto e custo"
+    resumo: "Como o que fica em volta do modelo pesa na fatura, na migração e no que vale podar."
+    posts:
+      - claude-md-e-firmware
+      - o-imposto-de-partida
+      - swapping-the-model-is-one-line
+      - dez-sessoes-41-por-cento-da-conta
+      - a-licao-amarga-poda-decisao
+
+  - id: modelos-locais
+    nome: "Modelos locais na prática"
+    resumo: "Experimentos com modelos pequenos em hardware local, da premissa à conclusão."
+    posts:
+      - shadow-testing-a-local-model
+      - plans-that-fail-before-they-run
+      - the-gate-was-right
+      - auroc-0-719-and-what-i-cant-say
+      - how-clef-flash-behaves-as-a-typed-judge
+      - laya-vs-clef-flash
+      - claude-as-teacher
+      - local-decision-models-on-ollama
+      - thinking-mode-local-models-adr
+
+fora_de_serie:
+  - hello
+
+em_ingles:
+  - the-mark-lives-in-the-file
+  - swapping-the-model-is-one-line
+  - seventeen-upstream-prs
+  - shadow-testing-a-local-model
+  - plans-that-fail-before-they-run
+  - the-gate-was-right
+  - auroc-0-719-and-what-i-cant-say
+  - how-clef-flash-behaves-as-a-typed-judge
+  - laya-vs-clef-flash
+  - claude-as-teacher
+  - local-decision-models-on-ollama
+  - thinking-mode-local-models-adr
+
+# Tags em uso. O build avisa quando um artigo traz outra.
+tags: [agentes, verificacao, evals, harness, modelos-locais, seguranca, roteamento, postmortem, custo, meta]
