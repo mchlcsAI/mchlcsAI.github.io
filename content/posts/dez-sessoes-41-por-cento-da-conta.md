@@ -30,6 +30,8 @@ TocOpen: false
 > Onde o texto diz "mensagens", leia linhas de log. Não recalculei os custos por mensagem, as demais fatias por modelo nem o perfil das dez sessões mais caras.
 >
 > A concentração do custo em poucas sessões continua, e o modelo continua pesando mais que o comprimento. Na regressão refeita com 1.092 sessões, o modelo sozinho explica 75% da variância do log do custo, e o comprimento, 56% (publiquei 71% e 47%). Os dois se sobrepõem. Dentro do Opus, o comprimento explica 91%, não 92% (N=221).
+>
+> A auditoria completa está em [O medidor também precisava de teste](/posts/o-medidor-tambem-precisava-de-teste/).
 
 Dentro da mesma família de modelo, o comprimento da conversa explica a maior parte da diferença entre uma sessão barata e uma cara. Entre famílias diferentes, o modelo pesa mais que o comprimento. Somei 1.404 sessões de Claude Code registradas no meu vault desde agosto: dez delas respondem por 41% do custo total, calculado a preço de tabela da API.
 
