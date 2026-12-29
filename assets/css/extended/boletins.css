@@ -336,3 +336,11 @@ de 740px e 1 coluna no celular, sem media query de colunas fixas. ---- */
   height: 0.8em;
   vertical-align: -0.05em;
 }
+
+/* Data da edição ao lado de cada item de "Hoje em 5 minutos". */
+.bol-root .bol-hoje-data {
+  font-size: 12px;
+  color: var(--bol-muted);
+  margin-left: 6px;
+  white-space: nowrap;
+}

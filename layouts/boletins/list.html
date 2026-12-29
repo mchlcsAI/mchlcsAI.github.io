@@ -34,6 +34,7 @@ horas") é pulada: numa página estática ela já pode ter vencido. */}}
         <li>
           <span class="bol-src">{{ replaceRE "^Boletim " "" $b.Title }}</span>
           <a href="{{ $ed.RelPermalink }}">{{ . }}</a>
+          <time class="bol-hoje-data" datetime="{{ $ed.Date.Format "2006-01-02" }}">{{ $ed.Date.Format "02/01" }}</time>
         </li>
           {{- end }}
         {{- end }}
@@ -50,11 +51,15 @@ replaceRE tira o "Boletim " só da exibição; o título da página fica como es
   <article class="bol-module">
     <div class="bol-eyebrow">{{ replaceRE "^Boletim " "" $b.Title }} · {{ partial "boletins/date-pt.html" (dict "d" $ed.Date "weekday" false) }}</div>
     <h2 class="bol-title"><a href="{{ $ed.RelPermalink }}">{{ replaceRE "^Boletim (de )?" "" $ed.Title }} →</a></h2>
-    {{- /* Destaque: mesma regra do "Hoje em 5 minutos", pula bullet com prazo relativo.
-    Se todas têm prazo, o módulo fica só com o título. */}}
+    {{- /* Destaque: mesma regra de prazo do "Hoje em 5 minutos". Se a edição está no topo,
+    a primeira frase dela já aparece lá, então o módulo mostra a seguinte.
+    Sem frase que sirva, o módulo fica só com o título. */}}
+    {{- $noTopo := $ed.Date.After $corte }}
     {{- $deck := "" }}
     {{- range partial "boletins/resumo.html" $ed }}
-      {{- if and (not $deck) (not (findRE $prazo .)) }}{{ $deck = . }}{{ end }}
+      {{- if and (not $deck) (not (findRE $prazo .)) }}
+        {{- if $noTopo }}{{ $noTopo = false }}{{ else }}{{ $deck = . }}{{ end }}
+      {{- end }}
     {{- end }}
     {{- with $deck }}
     <p class="bol-deck">{{ . }}</p>

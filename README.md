@@ -43,6 +43,20 @@ GitHub Actions → Pages
 
 Boletins com dado pessoal (carteira) ou de trabalho ficam fora por allowlist no script.
 
+### Formato do "Em resumo"
+
+Três frases, cada uma com o fato e o efeito para o leitor. Sem ponto de
+exclamação e sem chamada de promoção com prazo curto ("só hoje", "poucas
+horas"): a página é estática e o prazo vence antes de ela sair do ar.
+
+### Gate antes do deploy
+
+`scripts/boletins-gate.py` roda no CI depois do build. Barra o deploy com `**`
+ou link markdown literal, título começando em "de ", item com mais de 7 dias ou
+prazo vencido no topo da capa. Avisa, sem barrar, quando a edição mais nova sai
+sem "Por que importa" ou com "!" no resumo. Barrar segura o site inteiro na
+versão anterior, inclusive artigos e briefing.
+
 ### Layout de jornal (`/boletins/`)
 
 - Templates em `layouts/boletins/` (`list.html` para a capa e as listas, `single.html` para a edição). Partials de apoio em `layouts/partials/boletins/`.
