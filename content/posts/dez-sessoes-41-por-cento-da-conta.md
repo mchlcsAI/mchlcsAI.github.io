@@ -17,6 +17,17 @@ TocOpen: false
 ---
 # Dez sessões, 41% do custo
 
+> **Errata, 29 de dezembro de 2026.** Os totais de custo deste texto estão cerca de duas vezes acima do real. O meu hook de telemetria somava o uso uma vez por linha do log, não por requisição, e contava de novo o que um fork herda da sessão de origem.
+>
+> Publiquei US$ 5.022,90 em 1.404 sessões. Só 1.154 delas ainda têm transcript e puderam ser recontadas: nessa base, US$ 4.978,06 viram US$ 2.374,19. Também nela:
+>
+> - As dez sessões mais caras somam 38,2% do custo, e as cem mais caras, 84,3%. Na mesma base, a conta antiga dava 41,7% e 86,0%.
+> - Os valores de US$ 343 e US$ 327 não se sustentam. As duas sessões têm 2.199 e 2.074 requisições, não cerca de 4.000 mensagens, e a segunda é um fork da primeira que acrescenta US$ 2,77.
+> - Leitura de cache é 44,1% do custo, escrita é 38,4% (3,05% dos tokens) e saída é 17,5%.
+> - Os subagentes não entravam no registro. São mais US$ 536,49, em 28.754 requisições, fora dos US$ 2.374,19.
+>
+> Onde o texto diz "mensagens", leia linhas de log. Não recalculei os custos por mensagem nem as fatias por modelo. A concentração do custo em poucas sessões continua, e o modelo continua pesando mais que o comprimento.
+
 Dentro da mesma família de modelo, o comprimento da conversa explica a maior parte da diferença entre uma sessão barata e uma cara. Entre famílias diferentes, o modelo pesa mais que o comprimento. Somei 1.404 sessões de Claude Code registradas no meu vault desde agosto: dez delas respondem por 41% do custo total, calculado a preço de tabela da API.
 
 Em dezembro li cinco textos sobre por que a conta de IA não cai quando o token barateia. Eles acertam o sintoma. O remédio que vendem, trocar para um modelo mais barato, mexe na parte da conta que no meu caso já era barata.
