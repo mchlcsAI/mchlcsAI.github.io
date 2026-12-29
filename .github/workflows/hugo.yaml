@@ -3,6 +3,9 @@ name: Deploy Hugo site to Pages
 on:
   push:
     branches: ["main"]
+  # No PR roda só o build e os gates, sem publicar: o erro aparece antes do merge.
+  pull_request:
+    branches: ["main"]
   workflow_dispatch:
 
 permissions:
@@ -12,7 +15,7 @@ permissions:
 
 # Um deploy por vez; não cancela um deploy em andamento
 concurrency:
-  group: "pages"
+  group: ${{ github.event_name == 'pull_request' && format('pr-{0}', github.ref) || 'pages' }}
   cancel-in-progress: false
 
 defaults:
@@ -38,6 +41,7 @@ jobs:
           fetch-depth: 0 # necessário para .Lastmod via git
 
       - name: Setup Pages
+        if: github.event_name != 'pull_request'
         id: pages
         uses: actions/configure-pages@v5
 
@@ -49,7 +53,7 @@ jobs:
           hugo \
             --gc \
             --minify \
-            --baseURL "${{ steps.pages.outputs.base_url }}/"
+            --baseURL "${{ steps.pages.outputs.base_url || 'https://mchlcsai.github.io' }}/"
 
       # Barra o deploy se o menu dos boletins quebrou (seção sem link, rótulo datado ou
       # minúsculo, link markdown cru). Falhar aqui mantém o site antigo no ar.
@@ -58,12 +62,21 @@ jobs:
       - name: Check boletins nav
         run: python3 -I scripts/blog-nav-check.py --blog . --site ./public
 
+      # Barra o deploy se o leitor veria marcação crua, rótulo quebrado ou oferta vencida
+      # na capa. Edição incompleta e "!" no resumo só geram aviso.
+      - name: Check boletins pages
+        run: |
+          python3 scripts/test-boletins-gate.py
+          python3 -I scripts/boletins-gate.py --blog . --site ./public
+
       - name: Upload artifact
+        if: github.event_name != 'pull_request'
         uses: actions/upload-pages-artifact@v3
         with:
           path: ./public
 
   deploy:
+    if: github.event_name != 'pull_request'
     environment:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}

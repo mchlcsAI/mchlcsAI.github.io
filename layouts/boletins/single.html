@@ -9,7 +9,12 @@ WHY: o arquivo continua markdown puro (rebuild a partir do pipeline), e o
 visual vem do layout. Regex no template é frágil, por isso cada passo tem nome. */ -}}
 {{- $bulletin := .Parent }}
 {{- $raw := replaceRE `(?s)## Em resumo\n.*?(\n## |\z)` "$1" .RawContent }}
-{{- $raw = replaceRE `(?m)^Por que importa:[ \t]*(.+)$` "\n\n<p class=\"bol-why\"><span class=\"bol-label\">Por que importa:</span> $1</p>\n\n" $raw }}
+{{- /* b) HOW: cada linha passa por markdownify antes de entrar no <p>. WHY: dentro de um
+bloco HTML o Goldmark não lê markdown, e a citação "[3](url)" aparecia literal na edição. */ -}}
+{{- range findRE `(?m)^Por que importa:[ \t]*.+$` $raw }}
+  {{- $texto := replaceRE `^Por que importa:[ \t]*` "" . | markdownify }}
+  {{- $raw = replace $raw . (printf "\n\n<p class=\"bol-why\"><span class=\"bol-label\">Por que importa:</span> %s</p>\n\n" $texto) }}
+{{- end }}
 {{- /* c) Cotações. HOW: pega o bloco "## Cotações" e suas linhas "- " (contíguas),
 troca cada "- " por <li> e envolve em <ul class="bol-cot">. WHY: a lista corrida
 de "NOME: VALOR (VAR%) — HORA" lê mal; em grade o olho compara as moedas. CSS
