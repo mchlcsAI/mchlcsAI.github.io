@@ -21,6 +21,17 @@ e o CSS segue escopado por ele.
   </nav>
 </header>
 
+{{- /* Atalho para quem volta: as séries estão em ordem de leitura, então o mais novo
+fica no fim de cada uma. */}}
+<section class="art-bloco" id="mais-recentes">
+  <h2 class="bol-kicker">Mais recentes</h2>
+  <ul class="bol-prev">
+    {{- range first 3 (where .Pages.ByDate.Reverse "File.ContentBaseName" "ne" "hello") }}
+    <li><a href="{{ .RelPermalink }}">{{ .Title }}</a></li>
+    {{- end }}
+  </ul>
+</section>
+
 <section class="art-bloco" id="comece-por-aqui">
   <h2 class="bol-kicker">Comece por aqui</h2>
   {{- range $s.comece_por_aqui }}
