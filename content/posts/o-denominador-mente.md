@@ -1,7 +1,7 @@
 ---
 date: "2026-09-01"
 description: "Um eval que nunca reprovou não mede nada. Plantei negativos em dois evals que rodavam verdes há semanas e achei cinco defeitos — nenhum era bug na lógica do sistema avaliado."
-tags: ["agentes", "evals", "harness", "testes", "falso-verde"]
+tags: ["evals", "harness", "verificacao", "agentes"]
 slug: "o-denominador-mente"
 title: "O denominador mente: cinco defeitos que passaram verdes"
 draft: false

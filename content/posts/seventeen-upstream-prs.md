@@ -1,7 +1,7 @@
 ---
 date: "2026-10-05T11:20:00-04:00"
 description: "Between September 24 and October 5 I opened 17 pull requests in 8 open source projects. In 9 of them the bug did not crash anything. A tool reported a wrong precision, a wrong saving, a wrong readiness, a wrong warning or a wrong label, and the user had no reason to doubt it."
-tags: ["open-source", "harness", "falso-verde", "testing", "shell", "ai-agents"]
+tags: ["harness", "verificacao", "agentes"]
 slug: "seventeen-upstream-prs"
 title: "Seventeen upstream PRs, and nine fixed a tool that told a false story"
 draft: false

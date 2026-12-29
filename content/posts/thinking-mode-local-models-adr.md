@@ -1,7 +1,7 @@
 ---
 date: "2026-11-01T09:00:00-05:00"
 description: "I tested thinking-capable local models on a rule-resolution task with planted answers. With thinking off, seven models scored between 21% and 42%, and an eighth scored 0 because it leaked its thinking tags. With thinking on, three of them reached 75-96% on a held-out set, at a cost of far more generated tokens and latency."
-tags: ["local-llm", "ollama", "thinking-models", "evals", "benchmark", "apple-silicon"]
+tags: ["modelos-locais", "evals"]
 slug: "thinking-mode-local-models-adr"
 title: "Thinking on vs. off in a local ADR benchmark: screening 14 models on a 24 GB laptop"
 draft: false

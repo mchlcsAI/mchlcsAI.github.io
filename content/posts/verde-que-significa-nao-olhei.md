@@ -1,7 +1,7 @@
 ---
 date: "2026-09-01T17:30:57-04:00"
 description: "Um gate que imprimia “4 errors” e saía com exit zero, três horas depois de passarmos a manhã consertando esse mesmo defeito em código alheio. Foi um dos sete lugares onde o sistema parecia medir, mas não media."
-tags: ["ai-agents", "observabilidade", "testes", "harness", "postmortem"]
+tags: ["verificacao", "harness", "postmortem", "agentes"]
 slug: "verde-que-significa-nao-olhei"
 title: "Verde que significa “não olhei”"
 draft: false

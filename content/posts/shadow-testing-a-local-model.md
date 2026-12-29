@@ -1,7 +1,7 @@
 ---
 date: "2026-10-13T01:00:00-04:00"
 description: "Before comparing a local model with Claude on triage, I measured its physical limits. The probe overturned two of my assumptions, and the routing moved from tying models to phases to a size cut per item."
-tags: ["local-llm", "ollama", "evals", "shadow-testing", "model-routing"]
+tags: ["modelos-locais", "evals", "roteamento"]
 slug: "shadow-testing-a-local-model"
 title: "Probe the limits first: designing a shadow test for a local model"
 draft: false

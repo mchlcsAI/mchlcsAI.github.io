@@ -1,7 +1,7 @@
 ---
 title: "Seu CLAUDE.md é firmware, e firmware se paga em todo request"
 date: "2026-08-13T09:00:00-04:00"
-tags: ["context-engineering", "claude-code", "ai-agents", "agent-harness"]
+tags: ["harness", "agentes"]
 description: "Instrução sempre-carregada é imposto cobrado em toda sessão. Um estudo externo mediu +20% de custo sem ganho de sucesso. Cortei 27% do meu sem perder invariante, e ainda não medi o que isso poupou em tokens."
 slug: "claude-md-e-firmware"
 draft: false

@@ -2,7 +2,7 @@
 title: "Cinco jeitos de um teste verde não provar nada"
 slug: "taxonomia-do-falso-verde"
 description: "Consertar os hooks não foi o achado. O achado foi a taxonomia dos cinco lugares onde o verde se descola do sistema — e só um deles é a suíte de testes."
-tags: ["testing", "verification", "hooks", "claude-code", "ai-agents"]
+tags: ["verificacao", "harness", "agentes"]
 date: "2026-08-24T21:44:17-04:00"
 draft: false
 summary: "Consertar os hooks não foi o achado. O achado foi a taxonomia dos cinco lugares onde o verde se descola do sistema — e só um deles é a suíte de testes."

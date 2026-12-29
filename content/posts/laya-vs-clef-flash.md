@@ -1,7 +1,7 @@
 ---
 date: "2026-10-13T01:50:00-04:00"
 description: "Laya, a 421M model, left the shadow test. The size cut meant to protect it did not hold, and its first round showed no signal, so speed was never the reason."
-tags: ["local-llm", "ollama", "evals", "shadow-testing", "model-routing"]
+tags: ["modelos-locais", "evals", "roteamento"]
 slug: "laya-vs-clef-flash"
 title: "Laya vs Clef-Flash: why the smaller model left"
 draft: false

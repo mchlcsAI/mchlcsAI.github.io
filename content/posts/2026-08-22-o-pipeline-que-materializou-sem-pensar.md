@@ -1,6 +1,6 @@
 ---
 description: "Meu pipeline de ingest rodou uma semana inteira, publicou 109 páginas e gastou zero tokens de LLM. Todos os relatórios diziam 'reconciliado'. Este é o postmortem."
-tags: ["ai-agents", "pipelines", "observabilidade", "postmortem"]
+tags: ["verificacao", "postmortem", "agentes"]
 title: "109 páginas, zero tokens: o pipeline que materializou sem pensar"
 date: "2026-08-22T12:43:30-04:00"
 draft: false

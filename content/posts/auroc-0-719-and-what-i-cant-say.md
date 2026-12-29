@@ -1,7 +1,7 @@
 ---
 date: "2026-10-13T01:30:00-04:00"
 description: "A local model orders my pipeline's approve and disapprove decisions a little better than chance. The honest claim is narrower than the number, and a reviewer, not the metric, is what narrowed it."
-tags: ["ai-agents", "evals", "llm-as-judge", "pipeline", "calibration", "claude"]
+tags: ["evals", "agentes"]
 slug: "auroc-0-719-and-what-i-cant-say"
 title: "AUROC 0.719, and the list of things I'm not allowed to say"
 draft: false

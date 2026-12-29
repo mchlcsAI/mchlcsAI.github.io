@@ -1,7 +1,7 @@
 ---
 date: "2026-09-21T22:00:00-04:00"
 description: "A central registry of test metadata ages on its own. I moved my harness marks into the tests themselves, read by AST — and the rule that made it work was not where the data lives, it was what happens when the data is missing."
-tags: ["testing", "harness", "metadata", "tooling", "manutencao"]
+tags: ["verificacao", "harness"]
 slug: "the-mark-lives-in-the-file"
 title: "The mark lives in the file it describes"
 draft: false

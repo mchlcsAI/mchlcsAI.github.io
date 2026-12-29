@@ -1,7 +1,7 @@
 ---
 date: "2026-12-20"
 description: "O debate de dezembro sobre custo de IA fala de preço por token e de roteamento entre modelos. Na minha conta, as dez sessões que fazem 41% do custo são todas Opus e todas longas, e o que pesa nelas é o contexto relido a cada mensagem."
-tags: ["custo", "tokens", "cache", "roteamento", "claude-code"]
+tags: ["custo", "roteamento", "harness"]
 slug: "dez-sessoes-41-por-cento-da-conta"
 title: "Dez sessões, 41% do custo"
 draft: false

@@ -1,6 +1,6 @@
 ---
 slug: "auditoria-descartada"
-tags: ["ai-evaluation", "agent-testing", "verification", "context-engineering"]
+tags: ["evals", "verificacao", "harness"]
 description: "O relatório estava verde e errado: o modelo declarado não era o que rodou, e o A/B media a coisa errada. Trocar o nome do modelo salvaria a história e destruiria o experimento."
 title: "A auditoria que falhou antes de passar"
 date: "2026-08-14T09:00:00-04:00"

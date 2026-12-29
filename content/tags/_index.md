@@ -1,0 +1,26 @@
+---
+title: "Tags"
+aliases:
+  - /tags/classification/
+  - /tags/claude/
+  - /tags/docs-as-code/
+  - /tags/dspy/
+  - /tags/engineering-practice/
+  - /tags/knowledge-management/
+  - /tags/manutencao/
+  - /tags/metadata/
+  - /tags/obsidian/
+  - /tags/open-source/
+  - /tags/pipeline/
+  - /tags/pipelines/
+  - /tags/pkm/
+  - /tags/plan-handoff/
+  - /tags/prompt-optimization/
+  - /tags/publishing/
+  - /tags/python/
+  - /tags/review/
+  - /tags/self-evolution/
+  - /tags/shell/
+  - /tags/tooling/
+  - /tags/triage/
+---

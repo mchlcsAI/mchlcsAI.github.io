@@ -1,5 +1,5 @@
 ---
-tags: ["ai-agents", "verification", "self-evolution", "dspy", "prompt-optimization"]
+tags: ["verificacao", "agentes"]
 date: "2026-08-18T09:00:00-04:00"
 slug: "o-arquivo-nunca-mudou"
 title: "O otimizador melhorou o prompt. O arquivo que ele gravou nunca mudou."
