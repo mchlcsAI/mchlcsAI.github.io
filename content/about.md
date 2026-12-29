@@ -14,6 +14,6 @@ resumo de documentação.
 
 Os boletins em [/boletins/](/boletins/) são outra coisa: edições automáticas sobre temas fixos, como IA, câmbio e licitações. Um script coleta feeds públicos e um modelo escreve o resumo; cada item cita a fonte. Elas podem ter erro. Veja [Padrões editoriais](/boletins-info/padroes-editoriais/) para o processo.
 
-Os artigos ficam em [Artigos](/posts/).
+Os artigos ficam em [Artigos](/posts/), em séries. A nota de abertura é [Por que este blog existe](/posts/hello/).
 
 - GitHub: [mchlcsAI](https://github.com/mchlcsAI)

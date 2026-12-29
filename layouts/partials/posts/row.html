@@ -1,0 +1,12 @@
+{{- /* Uma linha da lista de artigos. Entrada: dict com "p" (página) e, opcional,
+"rotulo" (texto antes da data). O selo EN vem de data/series.yaml. */ -}}
+{{- $p := .p }}
+{{- $en := in site.Data.series.em_ingles $p.File.ContentBaseName }}
+<article class="bol-row">
+  <div class="bol-eyebrow">
+    {{- with .rotulo }}{{ . }} · {{ end }}{{ partial "boletins/date-pt.html" (dict "d" $p.Date "weekday" false) }}
+    {{- if $en }} <span class="art-lang" title="Texto em inglês">EN</span>{{ end -}}
+  </div>
+  <h3 class="bol-title"><a href="{{ $p.RelPermalink }}"{{ if $en }} lang="en"{{ end }}>{{ $p.Title }} <svg class="bol-arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2"/></svg></a></h3>
+  <p class="bol-deck"{{ if $en }} lang="en"{{ end }}>{{ with $p.Description }}{{ . }}{{ else }}{{ $p.Summary | plainify | truncate 160 }}{{ end }}</p>
+</article>

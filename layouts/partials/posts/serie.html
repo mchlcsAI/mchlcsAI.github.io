@@ -1,0 +1,23 @@
+{{- /* Caixa da série no artigo: posição, anterior e próximo na ordem de leitura.
+WHY: a navegação do tema segue a data, que não é a ordem de leitura. */ -}}
+{{- $slug := .File.ContentBaseName }}
+{{- range site.Data.series.series }}
+  {{- $serie := . }}
+  {{- range $i, $nome := $serie.posts }}
+    {{- if eq $nome $slug }}
+<nav class="art-serie" aria-label="Série">
+  <div><a href="{{ relURL "posts/" }}#{{ $serie.id }}">{{ $serie.nome }}</a> · {{ add $i 1 }} de {{ len $serie.posts }}</div>
+      {{- if gt $i 0 }}
+        {{- with site.GetPage (printf "/posts/%s" (index $serie.posts (sub $i 1))) }}
+  <div>Antes na série: <a href="{{ .RelPermalink }}">{{ .Title }}</a></div>
+        {{- end }}
+      {{- end }}
+      {{- if lt (add $i 1) (len $serie.posts) }}
+        {{- with site.GetPage (printf "/posts/%s" (index $serie.posts (add $i 1))) }}
+  <div>Depois na série: <a href="{{ .RelPermalink }}">{{ .Title }}</a></div>
+        {{- end }}
+      {{- end }}
+</nav>
+    {{- end }}
+  {{- end }}
+{{- end }}

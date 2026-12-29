@@ -1,0 +1,45 @@
+/* Séries e selo de idioma em /posts/ e nos artigos.
+Usa só tokens --ms-* (magspread.css), que mudam com o tema claro/escuro. */
+
+.art-lang {
+  display: inline-block;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  line-height: 1;
+  padding: 2px 5px;
+  border: 1px solid var(--ms-rule-strong);
+  border-radius: 4px;
+  color: var(--ms-muted);
+  vertical-align: middle;
+}
+
+.art-indice {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 16px;
+  font-size: 14px;
+  margin-top: 12px;
+}
+
+.art-bloco {
+  margin-top: 36px;
+  scroll-margin-top: 16px;
+}
+
+.art-nota {
+  font-size: 14px;
+  color: var(--ms-muted);
+}
+
+.art-serie {
+  font-size: 14px;
+  color: var(--ms-muted);
+  border: 1px solid var(--ms-rule-strong);
+  border-radius: 8px;
+  padding: 10px 14px;
+  margin-bottom: 20px;
+}
+.art-serie a {
+  color: var(--ms-primary);
+}

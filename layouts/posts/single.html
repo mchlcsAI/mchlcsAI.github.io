@@ -41,9 +41,11 @@ Um h1 de corpo diferente do título (ou um h2/h3) continua no lugar.
       {{- partial "translation_list.html" . -}}
       {{- partial "edit_post.html" . -}}
       {{- partial "post_canonical.html" . -}}
+      {{- if in site.Data.series.em_ingles .File.ContentBaseName }} <span class="art-lang" title="Texto em inglês">EN</span>{{ end -}}
     </div>
     {{- end }}
   </header>
+  {{- partial "posts/serie.html" . }}
   {{- $isHidden := (.Param "cover.hiddenInSingle") | default (.Param "cover.hidden") | default false }}
   {{- partial "cover.html" (dict "cxt" . "IsSingle" true "isHidden" $isHidden) }}
   {{- if (.Param "ShowToc") }}
