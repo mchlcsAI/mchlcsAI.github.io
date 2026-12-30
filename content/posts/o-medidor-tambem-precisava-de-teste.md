@@ -100,7 +100,7 @@ No texto sobre a lição amarga citei dois testes numa base de tickets de suport
 ## Onde mudei de ideia
 
 1. Eu olhava o que está no prompt. Agora olho também o ritmo da conversa: piso decide sessões curtas, e histórico, reescrita e pausa decidem as longas.
-2. Eu media e publicava. Nesta auditoria o medidor também levou teste. O hook e o filtro do envelope ainda não foram corrigidos.
+2. Eu media e publicava. Nesta auditoria o medidor também levou teste. Atualização de 29/12: o hook e o filtro foram corrigidos depois deste texto; o filtro ainda deixa passar letras parecidas de outros alfabetos e alguns caracteres raros.
 3. Eu dizia que um hook só custa contexto no dia em que bloqueia, e não sabia quantas vezes ele bloqueava sem motivo. Na amostra, foi mais da metade.
 
 Mantenho duas regras. A de agosto: atribuir donos em vez de apagar linhas. A de dezembro: só tirar um bloqueio quando outro pega o mesmo erro.
